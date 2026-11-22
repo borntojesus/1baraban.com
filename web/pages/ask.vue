@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AIChatMessage from '~/components/AI/AIChatMessage.vue'
+
 const route = useRoute()
 const { messages, isStreaming, send, reset } = useChat()
 const input = ref('')
@@ -88,7 +90,7 @@ useSeoMeta({
         </div>
 
         <div v-else class="ask-thread">
-          <AIAIChatMessage v-for="(m, i) in messages" :key="i" :message="m" />
+          <AIChatMessage v-for="(m, i) in messages" :key="i" :message="m" />
           <div v-if="isStreaming" class="ask-thinking" aria-live="polite">
             <span class="dot" /><span class="dot" /><span class="dot" />
           </div>

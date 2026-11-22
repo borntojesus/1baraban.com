@@ -34,3 +34,7 @@ dist
 
 # Netlify
 .netlify
+
+# Local migration evidence and artifacts
+.context/
+.wrangler/
