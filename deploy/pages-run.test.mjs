@@ -170,6 +170,24 @@ test('prod gates on explicit confirmation; saves two old CNAMEs, redirects www, 
   assert.deepEqual(f.state().ruleset.rules, []);
 });
 
+test('deploy after cutover ships main with Pages Write only and touches no DNS or domains', async () => {
+  const before = fixture({ exists: true });
+  await assert.rejects(run('deploy', before.config), /authorization/);
+  await assert.rejects(run('deploy', { ...before.config, confirm }), /completed cutover/);
+  assert(!before.actions.some((a) => a.startsWith('DEPLOY')));
+  const f = fixture({ exists: true });
+  await run('prod', { ...f.config, confirm });
+  const records = structuredClone(f.state().records);
+  const from = f.actions.length;
+  await run('deploy', { ...f.config, confirm });
+  const actions = f.actions.slice(from);
+  assert(actions.includes('DEPLOY main'));
+  assert(!actions.some((a) => a.includes('/zones/') || (a.includes('/domains') && !a.startsWith('GET'))));
+  assert.equal(f.state().token.policies.length, 1);
+  assert.deepEqual(f.state().records, records);
+  assert(f.logs.some((e) => e.step === 'live smoke passed'));
+});
+
 test('served production failure after DNS change waits, then stops without automatic rollback', async () => {
   const f = fixture({ exists: true, failAfterSwitch: true });
   await assert.rejects(run('prod', { ...f.config, confirm }), /expected 200/);

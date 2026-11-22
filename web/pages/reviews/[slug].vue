@@ -129,7 +129,7 @@ useSchemaOrg([
             <div class="rev-hero-actions">
               <AffiliateCTA
                 :operator-name="op.name"
-                :href="op.affiliateUrl"
+                :href="`/go/${op.slug}`"
                 :score="op.score"
                 size="lg"
               />

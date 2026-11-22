@@ -59,6 +59,7 @@ export function generate(preview = false) {
     let content = readFileSync(join(product, path));
     if (path.endsWith('.html')) {
       content = content.toString();
+      for (const target of Object.values(redirects)) assert(!content.includes(`href="${target}"`), `Direct affiliate link in ${path}`);
       if (path === 'ask/index.html' || preview) {
         content = content.replace(robotsMeta, '').replace('</head>', `${askMeta}</head>`);
       }
@@ -131,6 +132,10 @@ export async function smoke(base, bundle, { preview = false, live = false, fetch
     const content = await (await get(path, 200)).text();
     assert(content.includes(`<link rel="canonical" href="https://${apex}${path}">`), `${path}: canonical`);
     if (preview) assert(!content.includes('googletagmanager.com'), `${path}: GTM`);
+    // "Visit …" buttons must go through /go/*, never straight to a partner.
+    for (const target of Object.values(bundle.redirects)) assert(!content.includes(`href="${target}"`), `${path}: direct affiliate link`);
+    const review = path.match(/^\/reviews\/([a-z0-9-]+)$/)?.[1];
+    if (review && bundle.redirects[`/go/${review}`]) assert(content.includes(`href="/go/${review}"`), `${path}: /go/ button`);
     return content;
   }));
   const ask = await (await get('/ask', 200)).text();

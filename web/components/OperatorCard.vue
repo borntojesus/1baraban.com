@@ -72,7 +72,7 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
       </NuxtLink>
       <AffiliateCTA
         :operator-name="operator.name"
-        :href="operator.affiliateUrl"
+        :href="`/go/${operator.slug}`"
         :score="operator.score"
         size="sm"
       />

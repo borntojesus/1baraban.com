@@ -77,6 +77,16 @@ Rollback removes the rule and the two Pages domain associations, and restores th
 The snapshot is written once and retained; archive it manually before reattempting `prod` after an operator review.
 Keep the old Netlify site for at least seven days; neither script changes Netlify, mail, analytics or Search Console.
 
+After the cutover, release code changes with the code-only mode. It mints a Pages Write token only, requires apex
+and www to be attached already, deploys the current commit to `main`, smokes `pages.dev` and then the live apex, and
+makes no DNS, domain or rule changes:
+
+```sh
+/opt/homebrew/bin/node deploy/pages-run.mjs deploy --confirm=1baraban.com
+```
+
+The smoke also fails if any page links straight to a partner URL instead of `/go/*`.
+
 Production cutover ran on 22 Nov 2026 (10:21–10:24 UTC) and passed: both Pages domains active, apex and sitemap
 URLs `200` from Cloudflare, `/ask` noindex, five `/go/*` `302` with exact Locations, www and `http://` `301` to the
 apex with path/query, genuine `404`s, Migadu MX unchanged. The Netlify site stays untouched until at least 29 Nov.

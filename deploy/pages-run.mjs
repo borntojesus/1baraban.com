@@ -18,8 +18,9 @@ export const projectPath = `/accounts/${account}/pages/projects/${project}`;
 const pagesWrite = '8d28297797f24fb8a0c332fe0866ec89';
 const dnsWrite = '4755a26eedb94da69e1066d98aa820be';
 const redirectWrite = '74e1036f577a48528b78d2413b40538d';
-const baseSha = '81deddfacfb4b56e5841a33783f4c4529d2b7669';
 const root = fileURLToPath(new URL('../', import.meta.url));
+// Commit recorded with the deployment.
+const baseSha = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout?.trim();
 const rollbackFile = join(scratch, '1baraban-dns-rollback.json');
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -71,9 +72,13 @@ export async function run(mode, { confirm, op = (args) => spawn('/opt/homebrew/b
   }, save = (state) => writeFileSync(rollbackFile, `${JSON.stringify(state, null, 2)}\n`, { mode: 0o600, flag: 'wx', flush: true }),
   load = () => JSON.parse(readFileSync(rollbackFile, 'utf8')),
 } = {}) {
-  assert(['preview', 'prod', 'rollback'].includes(mode), 'Usage: node deploy/pages-run.mjs preview | prod --confirm=1baraban.com | rollback --confirm=1baraban.com');
-  assert(mode === 'preview' ? !confirm : confirm === `--confirm=${apex}`, 'Owner authorization required for prod or rollback');
+  assert(['preview', 'deploy', 'prod', 'rollback'].includes(mode),
+    'Usage: node deploy/pages-run.mjs preview | deploy|prod|rollback --confirm=1baraban.com');
+  assert(mode === 'preview' ? !confirm : confirm === `--confirm=${apex}`, 'Owner authorization required for deploy, prod or rollback');
   const preview = mode === 'preview';
+  // deploy: code-only release to main after cutover; Pages Write only, no DNS or domain changes.
+  const pagesOnly = preview || mode === 'deploy';
+  assert.match(baseSha ?? '', /^[0-9a-f]{40}$/, 'Cannot read the current commit');
   const snapshot = mode === 'rollback' ? load() : undefined;
   const bundle = mode === 'rollback' ? undefined : build(preview);
   if (bundle) audit({ step: 'bundle', mode, sha: baseSha, digest: bundle.digest, files: bundle.files, maxBytes: bundle.maxBytes });
@@ -82,9 +87,9 @@ export async function run(mode, { confirm, op = (args) => spawn('/opt/homebrew/b
   // Guard against deleting yesterday's deployment or refreshing an unrelated token.
   const policies = [{ effect: 'allow', resources: { [`com.cloudflare.api.account.${account}`]: '*' },
     permission_groups: [{ id: pagesWrite }] }];
-  if (!preview) policies.push({ effect: 'allow', resources: { [`com.cloudflare.api.account.zone.${zone}`]: '*' },
+  if (!pagesOnly) policies.push({ effect: 'allow', resources: { [`com.cloudflare.api.account.zone.${zone}`]: '*' },
     permission_groups: [{ id: dnsWrite }, { id: redirectWrite }] });
-  const exp = new Date(Date.now() + (preview ? 30 : 60) * 60_000).toISOString().replace(/\.\d+Z$/, 'Z');
+  const exp = new Date(Date.now() + (pagesOnly ? 30 : 60) * 60_000).toISOString().replace(/\.\d+Z$/, 'Z');
   const created = await mint(tokens, 'POST', { name: `1baraban-${mode}-${randomUUID()}`, expires_on: exp, policies });
   const id = created?.id;
   assert(/^[0-9a-f]{32}$/.test(id ?? ''), 'Mint failed to return a valid new token ID');
@@ -113,7 +118,11 @@ export async function run(mode, { confirm, op = (args) => spawn('/opt/homebrew/b
     assert(p && p.name === project && p.production_branch === 'main' && p.subdomain === subdomain && p.source == null,
       'Expected the site’s direct-upload Pages project with production branch main');
     if (mode === 'rollback') return await rollback({ cf, snapshot, audit, fetcher });
-    assert((p.domains ?? []).every((d) => d === subdomain), 'Custom domains already attached; stopping before deployment');
+    if (mode === 'deploy') {
+      assert.deepEqual([...(p.domains ?? [])].sort(), [subdomain, apex, `www.${apex}`].sort(), 'deploy expects the completed cutover (apex and www attached)');
+    } else {
+      assert((p.domains ?? []).every((d) => d === subdomain), 'Custom domains already attached; stopping before deployment');
+    }
     const branch = preview ? 'preview' : 'main';
     const url = `https://${preview ? 'preview.' : ''}${subdomain}`;
     await deploy(bundle.dir, branch, created.value);
@@ -123,7 +132,15 @@ export async function run(mode, { confirm, op = (args) => spawn('/opt/homebrew/b
       catch (e) { if (i >= 8) throw e; await sleep(5000); }
     }
     audit({ step: 'Pages smoke passed', branch, url, sitemap: bundle.sitemap.length, redirects: Object.keys(bundle.redirects).length });
-    if (!preview) await cutover({ cf, audit, save, fetcher, sleep, verify, bundle });
+    if (mode === 'prod') await cutover({ cf, audit, save, fetcher, sleep, verify, bundle });
+    if (mode === 'deploy') {
+      const live = `https://${apex}`;
+      for (let i = 0; ; i++) {
+        try { await verify(live, bundle, { live: true, fetcher }); break; }
+        catch (e) { if (i >= 8) throw e; await sleep(10_000); }
+      }
+      audit({ step: 'live smoke passed', url: live });
+    }
   } finally {
     // Even if revoke fails the verified token has a bounded lifetime.
     try { await mint(`${tokens}/${id}`, 'DELETE'); audit({ step: 'scoped token revoked' }); }

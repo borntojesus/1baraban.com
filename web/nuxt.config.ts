@@ -88,6 +88,11 @@ export default defineNuxtConfig({
     redirectToCanonicalSiteUrl: true,
   },
 
+  // /go/* are host redirects from _redirects, not prerendered pages.
+  linkChecker: {
+    excludeLinks: ["/go/**"],
+  },
+
   nitro: {
     compressPublicAssets: true,
     preset: "netlify_static",
