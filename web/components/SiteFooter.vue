@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Layers, ShieldCheck, BookOpen, ExternalLink, ShieldAlert } from 'lucide-vue-next'
-const year = new Date().getFullYear()
+// Prerender date, carried in the payload so hydration on a later day matches.
+const built = useState('footer-built', () => new Date().toISOString().slice(0, 10))
+const year = computed(() => built.value.slice(0, 4))
 </script>
 
 <template>
@@ -40,11 +42,11 @@ const year = new Date().getFullYear()
         </div>
       </div>
 
-      <ResponsibleGamblingBlock />
+      <ComplianceResponsibleGamblingBlock />
 
       <div class="footer-bottom">
         <span class="footer-copy mono">© {{ year }} 1baraban</span>
-        <span class="footer-meta mono">v0.1.0 · methodology v2.4 · last updated {{ new Date().toISOString().slice(0, 10) }}</span>
+        <span class="footer-meta mono">v0.1.0 · methodology v2.4 · last updated {{ built }}</span>
       </div>
     </div>
   </footer>

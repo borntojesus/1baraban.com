@@ -127,7 +127,7 @@ useSchemaOrg([
             </div>
 
             <div class="rev-hero-actions">
-              <AffiliateAffiliateCTA
+              <AffiliateCTA
                 :operator-name="op.name"
                 :href="op.affiliateUrl"
                 :score="op.score"
@@ -138,7 +138,7 @@ useSchemaOrg([
           </div>
 
           <div class="rev-hero-right">
-            <TrustTrustIndexGauge
+            <TrustIndexGauge
               :score="op.score"
               :score-prev="op.scorePrev"
               :verified-date="op.lastVerified"

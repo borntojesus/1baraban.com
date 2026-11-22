@@ -51,6 +51,7 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
           :authority="primaryLicense.authority"
           :register-url="primaryLicense.registerUrl"
           :tier="primaryLicense.tier"
+          :linked="false"
         />
         <TrustPayoutSpeedBadge :hours="operator.payoutSpeedHours" />
         <span v-if="operator.cryptoSupported" class="meta-chip mono"><Coins :size="14" aria-hidden="true" />crypto</span>
@@ -69,7 +70,7 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
         Read review
         <ArrowRight :size="14" aria-hidden="true" />
       </NuxtLink>
-      <AffiliateAffiliateCTA
+      <AffiliateCTA
         :operator-name="operator.name"
         :href="operator.affiliateUrl"
         :score="operator.score"

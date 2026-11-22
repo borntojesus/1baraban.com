@@ -46,7 +46,7 @@ defineProps<Props>()
     </section>
 
     <section class="container-page vh-rg">
-      <ResponsibleGamblingBlock variant="compact" />
+      <ComplianceResponsibleGamblingBlock variant="compact" />
     </section>
   </article>
 </template>

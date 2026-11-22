@@ -93,7 +93,7 @@ useSchemaOrg([
         </p>
 
         <div class="home-ai">
-          <AIAIConciergeInput size="lg" :show-starters="true" />
+          <AIConciergeInput size="lg" :show-starters="true" />
         </div>
 
         <div class="home-stats">

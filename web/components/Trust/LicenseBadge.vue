@@ -4,8 +4,10 @@ type Props = {
   number?: string
   registerUrl: string
   tier?: 'tier1' | 'tier2' | 'offshore'
+  // false inside another link: nested <a> breaks the DOM and hydration
+  linked?: boolean
 }
-withDefaults(defineProps<Props>(), { tier: 'tier2' })
+withDefaults(defineProps<Props>(), { tier: 'tier2', linked: true })
 
 const short = (s: string) => {
   if (s.includes('UK')) return 'UKGC'
@@ -19,14 +21,22 @@ const short = (s: string) => {
 </script>
 
 <template>
-  <a :href="registerUrl" rel="nofollow noopener" target="_blank" class="lic-badge" :class="`tier-${tier}`" :title="`${authority}${number ? ' #' + number : ''}`">
+  <component
+    :is="linked ? 'a' : 'span'"
+    :href="linked ? registerUrl : undefined"
+    :rel="linked ? 'nofollow noopener' : undefined"
+    :target="linked ? '_blank' : undefined"
+    class="lic-badge"
+    :class="`tier-${tier}`"
+    :title="`${authority}${number ? ' #' + number : ''}`"
+  >
     <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
       <path d="M8 1l5 2.5v4.7c0 3-2 5.5-5 6.8-3-1.3-5-3.8-5-6.8V3.5L8 1z" stroke="currentColor" stroke-width="1.2" fill="none" />
       <path d="M5.5 8.2L7 9.5l3.5-3.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
     <span class="lic-name">{{ short(authority) }}</span>
     <span v-if="number" class="lic-num mono">#{{ number.slice(0, 6) }}</span>
-  </a>
+  </component>
 </template>
 
 <style scoped>
