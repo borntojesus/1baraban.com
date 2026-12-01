@@ -3,6 +3,9 @@
 > Fleet: **OURS** · Lane — n/a (Nuxt 3, not Astro/Next+Payload/Docusaurus) · part of the ~/github fleet.
 > Golden path: pnpm + Node 22 + flat ESLint. See /Users/dmytro/github/ARCHITECTURE-PLAN.md and KARPATHY-METHOD.md.
 
+- **Stack:** Nuxt, Vue, Tailwind, TypeScript, pnpm (in web/)
+- **Status:** active — last commit 2026-11-30, prod https://1baraban.com
+
 ## What this is
 
 Personal brand website for 1baraban.com. The app lives in `web/`; a companion `1baraban-wiki/` Obsidian-style vault sits alongside it at the repo root.
