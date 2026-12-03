@@ -3,7 +3,7 @@ import type { ChatMessage } from '~/composables/useChat'
 
 const props = defineProps<{ message: ChatMessage }>()
 
-// Trivial markdown — just bold via **text**
+// Trivial markdown, just bold via **text**
 const html = computed(() => {
   return props.message.content
     .replace(/&/g, '&amp;')

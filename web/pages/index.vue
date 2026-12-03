@@ -24,14 +24,14 @@ const verticals = [
     slug: 'sports-betting',
     name: 'Sportsbooks',
     eyebrow: 'sportsbook',
-    blurb: 'Pre-match and live odds, bet builders, cash-out — analysed for fairness, not flash.',
+    blurb: 'Pre-match and live odds, bet builders, cash-out, analysed for fairness, not flash.',
     count: mockOperators.filter(o => o.verticals.includes('sportsbook')).length,
   },
   {
     slug: 'poker',
     name: 'Poker rooms',
     eyebrow: 'poker',
-    blurb: 'Cash-game traffic, rake structures, rakeback — the metrics that actually move EV.',
+    blurb: 'Cash-game traffic, rake structures, rakeback: the metrics that actually move EV.',
     count: mockOperators.filter(o => o.verticals.includes('poker')).length,
   },
   {
@@ -56,8 +56,8 @@ const stats = {
 
 useSeoMeta({
   title: 'Independent iGaming Reviews',
-  description: 'Find a gambling site you can actually trust. Independent reviews, public methodology, AI concierge. Casinos, sportsbooks, poker, slots — EU and global.',
-  ogTitle: '1baraban — Independent iGaming Reviews',
+  description: 'Find a gambling site you can actually trust. Independent reviews, public methodology, AI concierge. Casinos, sportsbooks, poker and slots, EU and global.',
+  ogTitle: '1baraban: Independent iGaming Reviews',
   ogDescription: 'Public methodology. Verified licenses. AI concierge that only recommends operators we\'ve reviewed.',
   ogType: 'website',
 })
@@ -89,7 +89,7 @@ useSchemaOrg([
         </h1>
         <p class="home-tagline">
           Trust Index scoring with public methodology. Verified licenses, real payout speeds,
-          honest bonus math — and an AI concierge that won't recommend an operator we haven't reviewed.
+          honest bonus math, and an AI concierge that won't recommend an operator we haven't reviewed.
         </p>
 
         <div class="home-ai">
@@ -125,7 +125,7 @@ useSchemaOrg([
       <div class="container-page">
         <header class="home-section-head">
           <h2 class="home-section-title"><Layers :size="24" aria-hidden="true" />Pick a vertical</h2>
-          <p class="home-section-sub">Each hub ranks operators by Trust Index — same methodology, vertical-specific weighting.</p>
+          <p class="home-section-sub">Each hub ranks operators by Trust Index: same methodology, vertical-specific weighting.</p>
         </header>
         <div class="home-vert-grid">
           <NuxtLink
@@ -185,7 +185,7 @@ useSchemaOrg([
           <div class="home-promise-item">
             <p class="home-promise-eyebrow mono"><Handshake :size="18" aria-hidden="true" />honest affiliate</p>
             <p class="home-promise-text">
-              We earn from affiliate links — never from positive coverage.
+              We earn from affiliate links, never from positive coverage.
               <NuxtLink to="/affiliate-disclosure">How it works</NuxtLink>.
             </p>
           </div>

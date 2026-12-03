@@ -30,6 +30,7 @@ const year = computed(() => built.value.slice(0, 4))
           <NuxtLink to="/affiliate-disclosure" class="footer-link">Affiliate disclosure</NuxtLink>
           <NuxtLink to="/responsible-gambling" class="footer-link">Responsible gambling</NuxtLink>
           <NuxtLink to="/privacy" class="footer-link">Privacy</NuxtLink>
+          <NuxtLink to="/contact" class="footer-link">Contact</NuxtLink>
           <button type="button" class="footer-link footer-button" data-consent-open>Cookie settings</button>
         </div>
 

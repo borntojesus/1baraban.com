@@ -50,7 +50,7 @@ onMounted(async () => {
 watch(messages, () => scrollToBottom(), { deep: true })
 
 useSeoMeta({
-  title: 'Concierge — ask anything about online gambling',
+  title: 'Concierge: ask anything about online gambling',
   description: 'AI concierge that searches our reviewed-operators database. Ask in plain English, get matched operators with citations.',
 })
 </script>
@@ -63,7 +63,7 @@ useSeoMeta({
         <h1 class="ask-title">Ask anything about online gambling.</h1>
         <p class="ask-tagline">
           Plain-English search across our reviewed operators. Every recommendation
-          comes from our database — never invented, never inflated.
+          comes from our database, never invented, never inflated.
         </p>
       </div>
     </section>
@@ -125,7 +125,7 @@ useSeoMeta({
       </form>
 
       <p class="ask-disclaimer mono">
-        AI may be inaccurate. Verify operator T&Cs at the source. 18+. Gamble responsibly —
+        AI may be inaccurate. Verify operator T&Cs at the source. 18+. Gamble responsibly:
         <a href="https://www.begambleaware.org/" rel="noopener" target="_blank">BeGambleAware</a>.
       </p>
     </section>

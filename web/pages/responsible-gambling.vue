@@ -37,7 +37,7 @@ const helplines = [
 useSeoMeta({
   title: 'Responsible gambling resources',
   description: 'Tools, helplines, and self-assessment guides for staying in control of gambling. Free, confidential support across the EU and UK.',
-  ogTitle: 'Responsible gambling — 1baraban',
+  ogTitle: 'Responsible gambling · 1baraban',
   ogDescription: 'Set limits. Get help. Block yourself if you need to. Resources that work.',
 })
 
@@ -57,7 +57,7 @@ useSchemaOrg([
         <h1 class="rg-title">It&rsquo;s a game.<br /><span class="gradient-text-violet">Until it isn&rsquo;t.</span></h1>
         <p class="rg-tagline">
           Most people can gamble without harm. A meaningful minority cannot.
-          Knowing the difference — and acting on it — is the single most
+          Knowing the difference, and acting on it, is the single most
           important thing you can do for yourself if you play.
         </p>
       </div>
@@ -78,7 +78,7 @@ useSchemaOrg([
           <li>Have you returned another day to try and win back what you lost?</li>
           <li>Have you borrowed money or sold anything to get money to gamble?</li>
           <li>Have you felt that gambling has caused you any health problems, including stress or anxiety?</li>
-          <li>Have people criticised your gambling, or told you that you had a problem — regardless of whether you thought it was true?</li>
+          <li>Have people criticised your gambling, or told you that you had a problem, regardless of whether you thought it was true?</li>
           <li>Has your gambling caused financial problems for you or your household?</li>
           <li>Have you felt guilty about the way you gamble, or what happens when you gamble?</li>
         </ul>
@@ -90,7 +90,7 @@ useSchemaOrg([
           Tier-1 licensed operators (UKGC, MGA, Spelinspektionen, KSA) are
           required to provide all of the tools below. If you can&rsquo;t find one of
           these in your account settings at a tier-1 operator, escalate to
-          their support — it&rsquo;s a regulatory obligation, not a courtesy.
+          their support: it&rsquo;s a regulatory obligation, not a courtesy.
         </p>
         <ul class="rg-tools">
           <li v-for="t in tools" :key="t.name">
@@ -132,7 +132,7 @@ useSchemaOrg([
         <h2 class="rg-h2">If you&rsquo;re a friend or family member</h2>
         <p>
           If someone close to you is showing signs of problem gambling, the
-          temptation to confront, control, or "fix it" is strong — and largely
+          temptation to confront, control, or "fix it" is strong, and largely
           ineffective. The services above also support family members
           directly. <a href="https://www.gamanon.org.uk/" rel="noopener" target="_blank">Gam-Anon</a>
           (UK) and equivalents in other countries focus exclusively on
@@ -148,7 +148,7 @@ useSchemaOrg([
           deposits, ranks operators by aggression of bonus offers, or downplays
           risk. The Trust Index materially upweights operators that take
           responsible-gambling tooling seriously. We don&rsquo;t consider that
-          a marketing position — we consider it a baseline.
+          a marketing position. We consider it a baseline.
         </p>
         <p>
           18+ only. Gambling can be addictive. If you need help, the resources

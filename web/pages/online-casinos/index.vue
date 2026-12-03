@@ -8,7 +8,7 @@ const tier1Count = operators.filter(o => o.licenses.some(l => l.tier === 'tier1'
 useSeoMeta({
   title: 'Best online casinos · independent reviews',
   description: 'Top online casinos ranked by Trust Index. Verified licenses, real payout speeds, honest bonus math. EU and global. Methodology v2.4.',
-  ogTitle: 'Best online casinos — 1baraban Trust Index',
+  ogTitle: 'Best online casinos · 1baraban Trust Index',
   ogDescription: `${operators.length} casinos reviewed. ${tier1Count} tier-1 licensed. Average withdrawal time: ${avgPayout}h.`,
 })
 
@@ -29,8 +29,8 @@ useSchemaOrg([
   <VerticalHub
     vertical="casino"
     title="Online casinos, ranked honestly."
-    tagline="From crypto-native challengers to MGA-licensed legacy brands — scored on what actually matters: license tier, banking speed, bonus value, and complaint volume."
-    intro="We review online casinos against a published 6-pillar methodology. Every operator on this page has been verified against their licensing register, tested for withdrawal speed, and analysed for bonus terms (real wagering math, not headline numbers). Ratings update quarterly. Operators don't pay to appear here, and they can't pay to move up — affiliate relationships are disclosed on every review."
+    tagline="From crypto-native challengers to MGA-licensed legacy brands, scored on what actually matters: license tier, banking speed, bonus value, and complaint volume."
+    intro="We review online casinos against a published 6-pillar methodology. Every operator on this page has been verified against their licensing register, tested for withdrawal speed, and analysed for bonus terms (real wagering math, not headline numbers). Ratings update quarterly. Operators don't pay to appear here, and they can't pay to move up, affiliate relationships are disclosed on every review."
     :operators="operators"
     :facts="[
       { label: 'operators reviewed', value: String(operators.length) },

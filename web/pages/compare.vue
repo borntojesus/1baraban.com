@@ -5,7 +5,7 @@ import { Building2, Gauge, BadgeCheck, Timer, UserCheck, Wallet, Coins, Gift } f
 const operators = [...mockOperators].sort((a, b) => b.score - a.score)
 
 const payout = (h: number) => (h < 24 ? `~${h}h` : `~${Math.round(h / 24)}d`)
-const topLicense = (o: (typeof operators)[number]) => o.licenses[0]?.authority ?? '—'
+const topLicense = (o: (typeof operators)[number]) => o.licenses[0]?.authority ?? 'n/a'
 const bonus = (o: (typeof operators)[number]) => o.bonuses[0]?.headline ?? 'No welcome bonus'
 
 useSeoMeta({

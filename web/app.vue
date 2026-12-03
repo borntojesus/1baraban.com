@@ -6,6 +6,8 @@ useSeoMeta({
   ogType: 'website',
   ogSiteName: '1baraban',
   twitterCard: 'summary_large_image',
+  ogImage: { url: 'https://1baraban.com/og.png', width: 1200, height: 630, alt: '1baraban, independent iGaming reviews' },
+  twitterImage: 'https://1baraban.com/og.png',
 })
 
 useSchemaOrg([
@@ -13,7 +15,7 @@ useSchemaOrg([
     name: '1baraban',
     url: 'https://1baraban.com',
     logo: 'https://1baraban.com/brand/logo-on-light.png',
-    description: 'Independent iGaming review platform — casinos, sportsbooks, poker, slots.',
+    description: 'Independent iGaming review platform covering casinos, sportsbooks, poker, slots.',
   }),
   defineWebSite({
     name: '1baraban',

@@ -3,7 +3,7 @@ useSeoMeta({
   title: 'Affiliate disclosure',
   description: 'How 1baraban earns money. Affiliate revenue funds the operation. Editorial scoring is independent and never for sale. Full transparency on the commercial model.',
   ogTitle: '1baraban affiliate disclosure',
-  ogDescription: 'How affiliate revenue works on 1baraban — and what it doesn\'t buy.',
+  ogDescription: 'How affiliate revenue works on 1baraban, and what it doesn\'t buy.',
 })
 
 useSchemaOrg([
@@ -48,14 +48,14 @@ useSchemaOrg([
           iGaming affiliate marketing:
         </p>
         <ul class="aff-bullets">
-          <li><strong>RevShare</strong> — a recurring percentage of the operator&rsquo;s net gaming revenue from referred players, typically 25–45% for the lifetime of the player&rsquo;s account.</li>
-          <li><strong>CPA (cost per acquisition)</strong> — a one-time payment per qualifying deposit, typically €100–€400.</li>
-          <li><strong>Hybrid</strong> — a smaller CPA up-front plus a smaller RevShare ongoing.</li>
+          <li><strong>RevShare</strong>: a recurring percentage of the operator&rsquo;s net gaming revenue from referred players, typically 25 to 45% for the lifetime of the player&rsquo;s account.</li>
+          <li><strong>CPA (cost per acquisition)</strong>: a one-time payment per qualifying deposit, typically €100 to €400.</li>
+          <li><strong>Hybrid</strong>: a smaller CPA up-front plus a smaller RevShare ongoing.</li>
         </ul>
         <p>
           We tell operators which structure we want; they don&rsquo;t tell us. The
           structure has no effect on editorial score. It does, however, affect
-          our preference at the negotiation table — RevShare aligns our
+          our preference at the negotiation table: RevShare aligns our
           incentives with the player&rsquo;s long-term experience (we earn when
           they keep playing, which they only do if the operator is good),
           which is why we default to it.
@@ -67,7 +67,7 @@ useSchemaOrg([
         <ul class="aff-bullets">
           <li><strong>Higher scores.</strong> The Trust Index is the output of our public <NuxtLink to="/methodology">methodology</NuxtLink>. We score, then we approach for affiliate. Not the other way around.</li>
           <li><strong>Featured placement.</strong> Hub-page rankings sort by Trust Index. There is no paid "Top Pick" badge.</li>
-          <li><strong>Editorial language softening.</strong> If an operator has a Curaçao license and slow withdrawals, we say so — even if they&rsquo;re a top-paying affiliate.</li>
+          <li><strong>Editorial language softening.</strong> If an operator has a Curaçao license and slow withdrawals, we say so, even if they&rsquo;re a top-paying affiliate.</li>
           <li><strong>Removal of negative coverage.</strong> Operators occasionally request edits to remove listed cons. We don&rsquo;t.</li>
           <li><strong>Pre-publication review.</strong> Operators do not see reviews before they publish.</li>
         </ul>
@@ -80,13 +80,13 @@ useSchemaOrg([
           accepted into their affiliate programme yet, or they don&rsquo;t run one,
           or the deal terms didn&rsquo;t make economic sense. They are still rated.
           They are still rankable. The "Visit [Operator]" button still goes to
-          their site — it just doesn&rsquo;t carry our tracking ID.
+          their site. It just doesn&rsquo;t carry our tracking ID.
         </p>
         <p>
           This is also true in the reverse: if a high-paying affiliate
-          relationship would distort our coverage of the broader market — for
+          relationship would distort our coverage of the broader market, for
           example, by giving us a financial reason to over-cover one
-          operator&rsquo;s vertical — we will turn it down or constrain it.
+          operator&rsquo;s vertical, we will turn it down or constrain it.
         </p>
       </section>
 

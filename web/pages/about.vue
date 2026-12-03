@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'About 1baraban',
-  description: 'Independent iGaming review platform — founded on the premise that gambling reviews should serve the player, not the operator.',
+  description: 'Independent iGaming review platform, founded on the premise that gambling reviews should serve the player, not the operator.',
   ogTitle: 'About 1baraban',
   ogDescription: 'Independent reviews. Public methodology. AI concierge that won\'t recommend operators we haven\'t reviewed.',
 })
@@ -25,7 +25,7 @@ useSchemaOrg([
         <p class="about-tagline">
           1baraban is an independent review platform for online casinos,
           sportsbooks, poker rooms, and slot sites. We exist because the
-          incumbent review sites largely don&rsquo;t — they sell their rankings.
+          incumbent review sites largely don&rsquo;t: they sell their rankings.
         </p>
       </div>
     </section>
@@ -65,7 +65,7 @@ useSchemaOrg([
             <p>
               Operators change. Banking rails break, licences get suspended, support
               degrades after a corporate sale. Every operator on the site is
-              re-verified quarterly — license-against-register, fresh
+              re-verified quarterly: license-against-register, fresh
               withdrawal test, complaint scrape, UX walkthrough.
             </p>
           </li>
@@ -74,7 +74,7 @@ useSchemaOrg([
             <p>
               Our <NuxtLink to="/ask">/ask concierge</NuxtLink> only recommends
               operators we&rsquo;ve reviewed. If your query has no match in our
-              database, it says so — instead of inventing a recommendation.
+              database, it says so, instead of inventing a recommendation.
             </p>
           </li>
           <li>
@@ -93,7 +93,7 @@ useSchemaOrg([
         <h2 class="about-h2">Editorial standards</h2>
         <p>
           Every review carries a byline. Reviewers are independent contractors
-          with verifiable iGaming-industry backgrounds — compliance officers,
+          with verifiable iGaming-industry backgrounds: compliance officers,
           industry analysts, former platform engineers. Their credentials are
           published with their bylines.
         </p>
@@ -110,7 +110,7 @@ useSchemaOrg([
           We write primarily for EU and global English-speaking players who
           want to make informed decisions in a market that is structurally
           designed to confuse them. Our coverage is geared to readers who care
-          about licensing tier, banking reality, and bonus terms — not just
+          about licensing tier, banking reality, and bonus terms, not just
           headline numbers.
         </p>
         <p>

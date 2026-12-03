@@ -40,16 +40,16 @@ function fmtPayout(h: number): string {
 }
 
 function bonusValueAfterWagering(b: typeof primaryBonus.value): string {
-  if (!b || !b.bonusEur || !b.wagering) return '—'
+  if (!b || !b.bonusEur || !b.wagering) return 'n/a'
   const ev = b.bonusEur * (1 - 0.04 * b.wagering * 0.97)
   if (ev > 0) return `~€${Math.max(0, ev).toFixed(0)} expected value (96% slot RTP, ${b.wagering}× WR)`
-  return 'Negative EV at typical 96% RTP — bonus is unlikely to clear profitably'
+  return 'Negative EV at typical 96% RTP: bonus is unlikely to clear profitably'
 }
 
 useSeoMeta({
   title: `${op.name} review · Trust Index ${op.score.toFixed(1)}/10`,
   description: `${op.tldr.slice(0, 155)}…`,
-  ogTitle: `${op.name} — Trust Index ${op.score.toFixed(1)}/10`,
+  ogTitle: `${op.name}: Trust Index ${op.score.toFixed(1)}/10`,
   ogDescription: op.tldr.slice(0, 200),
   ogType: 'article',
 })
@@ -68,7 +68,7 @@ useSchemaOrg([
   }),
   {
     '@type': 'Review',
-    name: `${op.name} — independent review`,
+    name: `${op.name}, independent review`,
     reviewBody: op.tldr,
     datePublished: op.lastVerified,
     author: {
@@ -271,7 +271,7 @@ useSchemaOrg([
         <p class="rev-methodology-intro">
           We score every operator against six pillars on the same 10-point scale,
           weighted by what materially affects player outcomes. The same 6-pillar
-          framework runs across every vertical — vertical-specific weights live
+          framework runs across every vertical: vertical-specific weights live
           in our <NuxtLink to="/methodology" class="rev-inline-link"><Scale :size="14" aria-hidden="true" />public methodology</NuxtLink>.
         </p>
         <table class="rev-table">

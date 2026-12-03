@@ -1,4 +1,4 @@
-# ai.txt v1.1.1 — 1baraban.com
+# ai.txt v1.1.1: 1baraban.com
 # Specification: https://www.ai-visibility.org.uk/specifications/ai-txt/
 
 User-Agent: *

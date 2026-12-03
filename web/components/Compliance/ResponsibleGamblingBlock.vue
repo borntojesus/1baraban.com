@@ -17,7 +17,7 @@ withDefaults(defineProps<Props>(), { variant: 'compact' })
       <p v-if="variant === 'full'" class="rg-title">Gamble responsibly</p>
       <p class="rg-text">
         Gambling can be addictive. <strong>Play responsibly.</strong>
-        Help is free and confidential —
+        Help is free and confidential:
         <a href="https://www.begambleaware.org/" rel="noopener" target="_blank">BeGambleAware</a>,
         <a href="https://www.gamcare.org.uk/" rel="noopener" target="_blank">GamCare</a>,
         <a href="https://www.gamblingtherapy.org/" rel="noopener" target="_blank">Gambling Therapy</a>.

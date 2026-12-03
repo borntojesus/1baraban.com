@@ -80,7 +80,7 @@ export default defineNuxtConfig({
     url: "https://1baraban.com",
     name: "1baraban",
     description:
-      "Independent iGaming review platform — casinos, sportsbooks, poker, slots. Public methodology, AI concierge.",
+      "Independent iGaming review platform for casinos, sportsbooks, poker and slots. Public methodology, AI concierge.",
     defaultLocale: "en",
   },
 
@@ -155,6 +155,7 @@ export default defineNuxtConfig({
     "/methodology": { prerender: true },
     "/affiliate-disclosure": { prerender: true },
     "/responsible-gambling": { prerender: true },
+    "/contact": { prerender: true },
     "/compare": { prerender: true },
     "/authors/**": { prerender: true },
     "/online-casinos/**": { isr: 600 },

@@ -91,7 +91,7 @@ export const mockOperators: Operator[] = [
       {
         authority: "Curaçao Gaming Control Board",
         number: "8048/JAZ2020-013",
-        registerUrl: "https://gamingcontrolcuracao.org/",
+        registerUrl: "https://portal.cga.cw/",
         tier: "offshore",
       },
     ],
@@ -167,7 +167,7 @@ export const mockOperators: Operator[] = [
       {
         authority: "Curaçao Gaming Control Board",
         number: "5536/JAZ",
-        registerUrl: "https://gamingcontrolcuracao.org/",
+        registerUrl: "https://portal.cga.cw/",
         tier: "offshore",
       },
     ],
@@ -194,7 +194,7 @@ export const mockOperators: Operator[] = [
       },
     ],
     pros: [
-      "9,000+ games — largest crypto-casino library",
+      "9,000+ games, largest crypto-casino library",
       "150+ cryptocurrencies supported",
       "Active community + reward token",
       'Strong in-house "BC Originals" suite',
@@ -241,7 +241,7 @@ export const mockOperators: Operator[] = [
       {
         authority: "Curaçao Gaming Control Board",
         number: "8048/JAZ",
-        registerUrl: "https://gamingcontrolcuracao.org/",
+        registerUrl: "https://portal.cga.cw/",
         tier: "offshore",
       },
     ],
@@ -357,7 +357,7 @@ export const mockOperators: Operator[] = [
     pros: [
       "Tier-1 UKGC + MGA licensing",
       "Mobile app is best-in-class",
-      "Owned by MGM — corporate stability",
+      "Owned by MGM, corporate stability",
       "Self-exclusion + responsible gambling tools are exemplary",
     ],
     cons: [
@@ -387,7 +387,7 @@ export const mockOperators: Operator[] = [
     screenshot: "/operators/mr-green/screenshot.webp",
     affiliateUrl: "https://mrgreen.com/?af=1baraban",
     tagline: "The gentleman of online casinos",
-    tldr: 'Mr Green is a UKGC- and MGA-licensed casino founded in 2008 and now owned by 888 Holdings. Distinctive for its "Green Gaming" responsible-gambling toolkit — predictive limits, reality checks, and self-assessment. Offers 1,500+ slots and live casino with fiat-first banking. Best suited to UK and EU players who value premium presentation and best-in-class responsible gambling tools.',
+    tldr: 'Mr Green is a UKGC- and MGA-licensed casino founded in 2008 and now owned by 888 Holdings. Distinctive for its "Green Gaming" responsible-gambling toolkit: predictive limits, reality checks, and self-assessment. Offers 1,500+ slots and live casino with fiat-first banking. Best suited to UK and EU players who value premium presentation and best-in-class responsible gambling tools.',
     score: 8.8,
     scorePrev: 8.6,
     subScores: [
@@ -446,7 +446,7 @@ export const mockOperators: Operator[] = [
       "Long, fair bonus expiry (60 days)",
     ],
     cons: [
-      "No 24/7 live chat (07:00–23:00 only)",
+      "No 24/7 live chat (07:00 to 23:00 only)",
       "No crypto",
       "24-hour withdrawal SLA is slower than peers",
       "Smaller game library than newer competitors",

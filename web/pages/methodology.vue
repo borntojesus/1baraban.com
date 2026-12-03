@@ -10,25 +10,25 @@ const pillars = [
     label: 'Banking & Payouts',
     weight: 20,
     summary: 'Real withdrawal speed, fees, deposit/withdrawal method coverage, KYC friction.',
-    detail: 'Marketing pages claim "instant withdrawals." Reality is messier. We test withdrawal speed with real account placements, recording the time from request to settled funds — separately for crypto and fiat rails. We also score fees (some operators quietly take 1-2% on withdrawals), KYC threshold (full KYC at signup vs. soft KYC triggered at €5k volume materially affects the player experience), and method coverage.',
+    detail: 'Marketing pages claim "instant withdrawals." Reality is messier. We test withdrawal speed with real account placements, recording the time from request to settled funds, separately for crypto and fiat rails. We also score fees (some operators quietly take 1-2% on withdrawals), KYC threshold (full KYC at signup vs. soft KYC triggered at €5k volume materially affects the player experience), and method coverage.',
   },
   {
     label: 'Bonuses (true value)',
     weight: 15,
     summary: 'Welcome offer expected value after wagering, max-bet rules, eligible-game restrictions.',
-    detail: 'Headline bonus numbers are misleading. A "200% up to €2,000" bonus with 50× wagering is mathematically negative-EV at typical 96% slot RTP. We score bonuses on expected value after wagering — accounting for wagering multiplier, max-bet during clearing, eligible-game RTP weighting, and expiry. We publish the math.',
+    detail: 'Headline bonus numbers are misleading. A "200% up to €2,000" bonus with 50× wagering is mathematically negative-EV at typical 96% slot RTP. We score bonuses on expected value after wagering, accounting for wagering multiplier, max-bet during clearing, eligible-game RTP weighting, and expiry. We publish the math.',
   },
   {
     label: 'Player Experience',
     weight: 15,
     summary: 'UX quality, mobile, performance, account features, game library depth.',
-    detail: 'A site that loses your session mid-spin loses points. We score load performance (Core Web Vitals on a mid-range phone over 4G), mobile UX, account-management depth (limit-setting, session timers, transaction history clarity), and game library depth weighted by provider quality — not raw count.',
+    detail: 'A site that loses your session mid-spin loses points. We score load performance (Core Web Vitals on a mid-range phone over 4G), mobile UX, account-management depth (limit-setting, session timers, transaction history clarity), and game library depth weighted by provider quality, not raw count.',
   },
   {
     label: 'Support',
     weight: 10,
     summary: 'Live chat availability, response time, dispute escalation paths.',
-    detail: 'We initiate at least three support contacts per review across off-peak hours. We score availability (24/7 vs. business hours), response time, and — critically — quality of escalation. An operator that auto-replies "your dispute is under review" for 14 days scores worse than one that gives a real human in 90 seconds, even if both eventually resolve.',
+    detail: 'We initiate at least three support contacts per review across off-peak hours. We score availability (24/7 vs. business hours), response time and, critically, quality of escalation. An operator that auto-replies "your dispute is under review" for 14 days scores worse than one that gives a real human in 90 seconds, even if both eventually resolve.',
   },
   {
     label: 'Complaints',
@@ -47,7 +47,7 @@ const changelog = [
 
 useSeoMeta({
   title: 'Trust Index methodology v2.4',
-  description: 'How 1baraban scores online gambling operators. Six pillars, public weights, quarterly re-verification — full transparency on the rating process.',
+  description: 'How 1baraban scores online gambling operators. Six pillars, public weights, quarterly re-verification, full transparency on the rating process.',
   ogTitle: '1baraban Trust Index methodology v2.4',
   ogDescription: 'Public, weighted, quarterly re-verified. The full scoring rubric.',
   ogType: 'article',
@@ -69,7 +69,7 @@ useSchemaOrg([
         <h1 class="meth-title">How we score operators.</h1>
         <p class="meth-tagline">
           Six pillars. Public weights. Quarterly re-verification. Operators
-          can&rsquo;t pay to move up — and we publish the math.
+          can&rsquo;t pay to move up, and we publish the math.
         </p>
       </div>
     </section>
@@ -78,15 +78,15 @@ useSchemaOrg([
       <section class="meth-section">
         <h2 class="meth-h2">The Trust Index, in plain English</h2>
         <p>
-          Every operator on 1baraban is scored on a 0–10 Trust Index. The score
+          Every operator on 1baraban is scored on a 0 to 10 Trust Index. The score
           is a weighted average of six pillars, each scored independently
-          on the same 0–10 scale. The pillars and their weights are below — they
+          on the same 0 to 10 scale. The pillars and their weights are below: they
           are public, they are versioned, and they are the same rubric we apply
           internally before we ever publish a review.
         </p>
         <p>
           We don&rsquo;t accept payment for placement. We do accept affiliate revenue
-          when readers click through to operators we&rsquo;ve already rated — this is
+          when readers click through to operators we&rsquo;ve already rated. This is
           disclosed on every page and explained in our
           <NuxtLink to="/affiliate-disclosure">affiliate disclosure</NuxtLink>.
         </p>
@@ -113,7 +113,7 @@ useSchemaOrg([
 
       <section class="meth-section" id="bands">
         <h2 class="meth-h2">Score bands</h2>
-        <p>The Trust Index is a continuous 0–10 score, but for quick comparison the bands below correspond to the colours you&rsquo;ll see on operator cards and gauges.</p>
+        <p>The Trust Index is a continuous 0 to 10 score, but for quick comparison the bands below correspond to the colours you&rsquo;ll see on operator cards and gauges.</p>
         <table class="meth-table">
           <thead>
             <tr>
@@ -124,27 +124,27 @@ useSchemaOrg([
           </thead>
           <tbody>
             <tr>
-              <td class="mono">9.0–10</td>
+              <td class="mono">9.0 to 10</td>
               <td><span class="band band-gold">Exceptional</span></td>
               <td>Tier-1 license, fast verified payouts, low complaint volume, premium UX. Reserved for operators that materially outperform peers across every pillar.</td>
             </tr>
             <tr>
-              <td class="mono">7.5–8.9</td>
+              <td class="mono">7.5 to 8.9</td>
               <td><span class="band band-good">Recommended</span></td>
               <td>Solid licensing, no significant red flags, competitive offer. The bulk of well-run operators.</td>
             </tr>
             <tr>
-              <td class="mono">6.0–7.4</td>
+              <td class="mono">6.0 to 7.4</td>
               <td><span class="band band-mid">Cautious</span></td>
-              <td>Functional but with material flaws — slow payouts, weak licensing, complaint volume. Read the review before signing up.</td>
+              <td>Functional but with material flaws: slow payouts, weak licensing, complaint volume. Read the review before signing up.</td>
             </tr>
             <tr>
-              <td class="mono">4.0–5.9</td>
+              <td class="mono">4.0 to 5.9</td>
               <td><span class="band band-warn">Avoid</span></td>
               <td>Multiple serious issues. We don&rsquo;t recommend depositing.</td>
             </tr>
             <tr>
-              <td class="mono">0–3.9</td>
+              <td class="mono">0 to 3.9</td>
               <td><span class="band band-bad">Blacklisted</span></td>
               <td>Confirmed predatory practices, unresolved fund-confiscation reports, or licence suspension. Never deposit.</td>
             </tr>
@@ -156,7 +156,7 @@ useSchemaOrg([
         <h2 class="meth-h2">Re-verification cadence</h2>
         <p>
           Operator scores are not static. We re-verify every operator on a
-          quarterly cadence — license status against the regulator&rsquo;s register,
+          quarterly cadence: license status against the regulator&rsquo;s register,
           fresh withdrawal-speed test, fresh complaint scrape, and a
           re-walkthrough of UX changes. The "Verified" date on every review
           card and gauge is when this last happened. The "Next review due"
@@ -187,7 +187,7 @@ useSchemaOrg([
         <h2 class="meth-h2">Conflicts of interest</h2>
         <p>
           Reviewers do not hold financial positions in the operators they review.
-          Affiliate income is paid at the publisher level — never to individual
+          Affiliate income is paid at the publisher level, never to individual
           reviewers, and never tied to a specific operator&rsquo;s performance in
           ranking. Reviewers receive bylines and credentials so readers can
           assess their background directly.

@@ -1,4 +1,4 @@
-# 1baraban — Online Gambling Reviews
+# 1baraban: Online Gambling Reviews
 
 > Independent affiliate publisher reviewing online casinos, sportsbooks, poker
 > rooms, and slot games. Every review on 1baraban is based on first-hand
@@ -11,10 +11,11 @@
 - [Methodology](https://1baraban.com/methodology): how we test, rate, and update reviews
 - [Affiliate disclosure](https://1baraban.com/affiliate-disclosure): how we make money
 - [Responsible gambling](https://1baraban.com/responsible-gambling): help & resources
+- [Privacy](https://1baraban.com/privacy): what data the site collects
+- [Contact](https://1baraban.com/contact): editorial, tips and partnership emails
 
 ## Online casinos
 - [Casino reviews](https://1baraban.com/online-casinos)
-- [Best online casinos](https://1baraban.com/online-casinos/best)
 
 ## Sports betting
 - [Sportsbook reviews](https://1baraban.com/sports-betting)
@@ -24,7 +25,6 @@
 
 ## Slots
 - [Slot reviews](https://1baraban.com/slots)
-- [Highest RTP slots](https://1baraban.com/slots/highest-rtp)
 
 ## AI Concierge
 - [Ask the concierge](https://1baraban.com/ask): natural-language search across reviews
