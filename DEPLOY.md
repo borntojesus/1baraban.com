@@ -1,5 +1,21 @@
 # Deploy: 1baraban.com
 
+> **Current host (since the 2026-12 migration): Cloudflare Pages**, project `1baraban-com`
+> (account borntojesus), custom domain 1baraban.com. Netlify is no longer the host;
+> everything below about Netlify is history. Do not deploy to Netlify.
+>
+> ```sh
+> cd web && pnpm install --frozen-lockfile && pnpm generate   # web/dist, 45 routes, 0 link errors
+> wrangler pages deploy web/dist --project-name 1baraban-com --branch main
+> deploy/post-deploy-check.sh 1baraban.com prod
+> ```
+>
+> Deployed 2026-12-04: main `d3acd52` (og image, favicon.ico, /contact, llms.txt). Smoke test:
+> `/` 200, `/contact/` 200, `/llms.txt` 200, favicon 200, canonical set, robots `index, follow`.
+> Helper scripts for the Pages bundle and cutover: `deploy/pages-*.mjs`.
+
+## Legacy (Netlify, retired)
+
 - **Target:** Netlify, full static (`nuxi generate`, nitro preset `netlify_static`)
 - **Team:** Dmytro Team (slug `dmytro-team`, owner borntojesus@gmail.com). Pass `NETLIFY_AUTH_TOKEN` per command; never `netlify switch`. The old free team is closing, never use it.
 - **Site:** project `1baraban` (site id `1a0d34e9-863a-4890-bb55-7a264591c4db`), domain 1baraban.com + www alias
